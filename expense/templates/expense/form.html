@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block page_title %}{% if expense %}Edit{% else %}Add{% endif %} Expense{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 0 auto;">
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label class="form-label">Spent To</label>
+            <input type="text" name="spent_to" class="form-control" placeholder="e.g. Vendor Name, Shop"
+                value="{{ expense.spent_to|default:'' }}" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Purpose</label>
+            <input type="text" name="purpose" class="form-control" placeholder="Description..."
+                value="{{ expense.purpose|default:'' }}" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Amount (₹)</label>
+            <input type="number" step="0.01" name="amount" class="form-control" value="{{ expense.amount|default:'' }}"
+                required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Date</label>
+            <input type="date" name="date" class="form-control" value="{{ expense.date|date:'Y-m-d' }}">
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <button type="submit" class="btn btn-primary">Save Expense</button>
+            <a href="{% url 'expense_list' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

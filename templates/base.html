@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}EIT – Expense & Income Tracker{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+
+<body>
+
+    {% if user.is_authenticated %}
+    <!-- Authenticated Layout Structure -->
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <a href="/" class="brand-logo">
+                    <span>📊</span> EIT
+                </a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="{% url 'income_list' %}" class="nav-link">
+                    Income
+                </a>
+                <a href="{% url 'expense_list' %}" class="nav-link">
+                    Expenses
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div style="padding: 0 1rem; margin-bottom: 1rem; font-weight: 500;">
+                    Hello, {{ user.username }}
+                </div>
+                <form action="{% url 'logout' %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="nav-link"
+                        style="width: 100%; border: none; background: none; cursor: pointer; color: var(--danger-color); justify-content: flex-start;">
+                        Logout
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <main class="main-content">
+            <header class="page-header">
+                <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+            </header>
+
+            {% else %}
+            <!-- Auth Layout Structure -->
+            <main class="auth-wrapper">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <h1 class="auth-title">EIT</h1>
+                        <p class="auth-subtitle">Expense & Income Manager</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Shared Messages Section -->
+                    {% if messages %}
+                    <div class="messages">
+                        {% for message in messages %}
+                        <div
+                            class="alert {% if 'error' in message.tags %}alert-error{% else %}alert-success{% endif %}">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <!-- SINGLE CONTENT BLOCK -->
+                    {% block content %}
+                    {% endblock %}
+
+                    <!-- Closing Layout Tags -->
+                    {% if user.is_authenticated %}
+            </main>
+    </div>
+    {% else %}
+    </div>
+    </main>
+    {% endif %}
+
+    <script>
+        // Simple active link script
+        const currentPath = window.location.pathname;
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    </script>
+</body>
+
+</html>

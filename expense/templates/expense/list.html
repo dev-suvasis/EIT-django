@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block page_title %}Expenses{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="flex-between" style="flex-wrap: wrap; margin-bottom: var(--spacing-lg);">
+        <div class="summary-value" style="font-size: 1.5rem;">
+            Total Expenses: <span style="color: var(--danger-color);">₹{{ total_expense }}</span>
+        </div>
+        <a href="{% url 'expense_add' %}" class="btn btn-primary">
+            <span>+</span> Add Expense
+        </a>
+    </div>
+
+    <form method="get" class="form-group"
+        style="display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; background: var(--background-color); padding: 1rem; border-radius: var(--radius-md);">
+        <div>
+            <label class="form-label" style="font-size: 0.75rem;">From Date</label>
+            <input type="date" name="from_date" value="{{ from_date }}" class="form-control" style="padding: 0.5rem;">
+        </div>
+        <div>
+            <label class="form-label" style="font-size: 0.75rem;">To Date</label>
+            <input type="date" name="to_date" value="{{ to_date }}" class="form-control" style="padding: 0.5rem;">
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" style="height: 38px;">Filter Records</button>
+        {% if from_date or to_date %}
+        <a href="{% url 'expense_list' %}" class="btn btn-outline btn-sm"
+            style="height: 38px; border: none; color: var(--danger-color);">Clear</a>
+        {% endif %}
+    </form>
+
+    <div class="table-container">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>SL No</th>
+                    <th>Spent To</th>
+                    <th>Purpose</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in expenses %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ e.spent_to }}</td>
+                    <td>{{ e.purpose }}</td>
+                    <td>{{ e.date }}</td>
+                    <td style="font-weight: 600; color: var(--danger-color);">-₹{{ e.amount }}</td>
+                    <td>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <a href="{% url 'expense_edit' e.id %}" class="btn btn-sm btn-outline">Edit</a>
+                            <a href="{% url 'expense_delete' e.id %}" class="btn btn-sm btn-danger">Delete</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-state">No expense records found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

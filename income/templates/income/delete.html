@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block page_title %}Delete Income{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 500px; margin: 0 auto; text-align: center;">
+    <h3 style="margin-bottom: 1rem; color: var(--danger-color);">Are you sure?</h3>
+    <p style="margin-bottom: 2rem; color: var(--text-muted);">
+        You are about to delete record: <strong>{{ income.credited_from }}</strong> (₹{{ income.amount }})
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'income_list' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
