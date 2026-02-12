@@ -80,18 +80,19 @@ WSGI_APPLICATION = 'EIT.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',   # keep this as 'mysql'
-        'NAME': 'eit_db',           # your database name
-        'USER': 'root',                # your MySQL/MariaDB username
-        'PASSWORD': '',            # your MySQL/MariaDB password
-        'HOST': 'localhost',                    # or your DB server IP
-        'PORT': '3306',                         # default MySQL/MariaDB port
-         'OPTIONS': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'eit_db',
+        'USER': 'eit_user',
+        'PASSWORD': 'eit_password',
+        'HOST': 'db',          # service name from compose.yaml
+        'PORT': '3306',
+        'OPTIONS': {
             'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
             'charset': 'utf8mb4',
         },
     }
 }
+
 # django admin pannel credentials
 # username: admin
 # password: 1234
